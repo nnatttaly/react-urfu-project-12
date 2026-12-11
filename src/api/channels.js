@@ -10,3 +10,14 @@ export function createChannel({ token, name }) {
     body: { name },
   });
 }
+
+export function renameChannel({ token, channelId, name }) {
+  return request("PATCH", `/channels/${channelId}`, {
+    token,
+    body: { name },
+  });
+}
+
+export function deleteChannel({ token, channelId }) {
+  return request("DELETE", `/channels/${channelId}`, { token });
+}

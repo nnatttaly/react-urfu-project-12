@@ -2,7 +2,8 @@ import { create } from "zustand";
 
 export const useChatStore = create((set) => ({
   currentChannelId: null,
-  openedModalId: null,
+  modalType: null,
+  modalChannelId: null,
   setCurrentChannelId: (currentChannelId) => set({ currentChannelId }),
-  setOpenedModalId: (openedModalId) => set({ openedModalId }),
+  setModal: (modalType, modalChannelId = null) => set({ modalType, modalChannelId }),
 }));

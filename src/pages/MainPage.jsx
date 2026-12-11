@@ -1,28 +1,30 @@
 import { useEffect } from "react";
 import { Navigate } from "react-router-dom";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { getMessages, postMessage } from "../api/messages.js";
-import { getChannels, createChannel } from "../api/channels.js";
+import { getChannels } from "../api/channels.js";
 import { useAuthStore } from "../store/authStore.js";
 import { useChatStore } from "../store/chatStore.js";
 import ChannelsSidebar from "../components/ChannelsSidebar.jsx";
 import ChatContent from "../components/ChatContent.jsx";
-import AddChannelModal from "../components/AddChannelModal.jsx";
+import ChannelModal from "../components/ChannelModal.jsx";
 import useChatEvents from "../hooks/useChatEvents.js";
+import useChannelActions from "../hooks/useChannelActions.js";
 import routes from "../routes.js";
 
 export default function MainPage({ socket }) {
-  const queryClient = useQueryClient();
   const token = useAuthStore((state) => state.token);
   const username = useAuthStore((state) => state.username);
   const currentChannelId = useChatStore((state) => state.currentChannelId);
   const setCurrentChannelId = useChatStore(
     (state) => state.setCurrentChannelId,
   );
-  const openedModalId = useChatStore((state) => state.openedModalId);
-  const setOpenedModalId = useChatStore((state) => state.setOpenedModalId);
+  const modalType = useChatStore((state) => state.modalType);
+  const modalChannelId = useChatStore((state) => state.modalChannelId);
+  const setModal = useChatStore((state) => state.setModal);
 
   useChatEvents(socket, token);
+  const channelActions = useChannelActions(token);
 
   const {
     data: messages = [],
@@ -51,24 +53,25 @@ export default function MainPage({ socket }) {
   const channelMessages = messages.filter(
     (message) => message.channelId === currentChannel?.id,
   );
+  const modalChannel = channels.find((channel) => channel.id === modalChannelId);
 
-  async function handleCreateChannel(name) {
-    const newChannel = await createChannel({ token, name });
-    queryClient.setQueryData(["channels", token], (cachedChannels = []) =>
-      cachedChannels.some((channel) => channel.id === newChannel.id)
-        ? cachedChannels
-        : [...cachedChannels, newChannel],
-    );
-    setCurrentChannelId(newChannel.id);
+  async function handleSubmitChannel(name) {
+    if (modalType === "create") {
+      await channelActions.createChannel(name);
+    } else if (modalType === "rename") {
+      await channelActions.renameChannel(modalChannelId, name);
+    } else if (modalType === "delete") {
+      await channelActions.deleteChannel(modalChannelId);
+    }
     handleCloseModal();
   }
 
   function handleOpenModal() {
-    setOpenedModalId("addChannel");
+    setModal("create");
   }
 
   function handleCloseModal() {
-    setOpenedModalId(null);
+    setModal(null);
   }
 
   useEffect(() => {
@@ -76,6 +79,12 @@ export default function MainPage({ socket }) {
       setCurrentChannelId(currentChannel.id);
     }
   }, [currentChannel, currentChannelId, setCurrentChannelId]);
+
+  useEffect(() => {
+    if (modalType && modalType !== "create" && !modalChannel) {
+      setModal(null);
+    }
+  }, [modalType, modalChannel, setModal]);
 
   if (!token) {
     return <Navigate to={routes.login} replace />;
@@ -91,10 +100,13 @@ export default function MainPage({ socket }) {
 
   return (
     <div className="chat">
-      {openedModalId === "addChannel" && (
-        <AddChannelModal
+      {modalType && (
+        <ChannelModal
+          key={`${modalType}-${modalChannelId}`}
+          type={modalType}
+          channel={modalChannel}
           channels={channels}
-          onCreateChannel={handleCreateChannel}
+          onSubmit={handleSubmitChannel}
           onClose={handleCloseModal}
         />
       )}
@@ -103,6 +115,8 @@ export default function MainPage({ socket }) {
         currentChannelId={currentChannel?.id}
         onSelectChannel={setCurrentChannelId}
         onAddChannel={handleOpenModal}
+        onRenameChannel={(channelId) => setModal("rename", channelId)}
+        onDeleteChannel={(channelId) => setModal("delete", channelId)}
       />
       <ChatContent
         channel={currentChannel}

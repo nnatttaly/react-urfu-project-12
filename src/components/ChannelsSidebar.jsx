@@ -5,6 +5,8 @@ export default function ChannelsSidebar({
   currentChannelId,
   onSelectChannel,
   onAddChannel,
+  onRenameChannel,
+  onDeleteChannel,
 }) {
   return (
     <aside className="chat-sidebar" aria-label="Каналы">
@@ -34,7 +36,13 @@ export default function ChannelsSidebar({
             >
               # {channel.name}
             </button>
-            {channel.removable && <ChannelDropdownMenu channelName={channel.name} />}
+            {channel.removable && (
+              <ChannelDropdownMenu
+                channelName={channel.name}
+                onRenameChannel={() => onRenameChannel(channel.id)}
+                onDeleteChannel={() => onDeleteChannel(channel.id)}
+              />
+            )}
           </li>
         ))}
       </ul>

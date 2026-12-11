@@ -22,11 +22,15 @@ export default function useChatEvents(socket, token) {
 
     socket.on("newMessage", refreshMessages);
     socket.on("newChannel", refreshChannels);
+    socket.on("renameChannel", refreshChannels);
+    socket.on("removeChannel", refreshChat);
     socket.on("connect", refreshChat);
 
     return () => {
       socket.off("newMessage", refreshMessages);
       socket.off("newChannel", refreshChannels);
+      socket.off("renameChannel", refreshChannels);
+      socket.off("removeChannel", refreshChat);
       socket.off("connect", refreshChat);
     };
   }, [socket, token, queryClient]);
