@@ -27,12 +27,15 @@ body {
   padding: 32px 20px;
 }
 
-.login-card {
-  width: min(100%, 900px);
-  overflow: hidden;
+.login-card,
+.chat,
+.message-input {
   border: 1px solid #dee2e6;
   border-radius: 10px;
-  box-shadow: 0 2px 4px #00000015;
+}
+
+.login-card {
+  width: min(100%, 900px);
 }
 
 .login-content {
@@ -58,7 +61,6 @@ body {
   width: 250px;
   height: 250px;
   border-radius: 50%;
-  object-fit: cover;
 }
 
 .login-card h1 {
@@ -93,9 +95,6 @@ body {
   display: grid;
   grid-template-columns: minmax(140px, 20%) minmax(0, 1fr);
   overflow: hidden;
-  border: 1px solid #dee2e6;
-  border-radius: 10px;
-  box-shadow: 0 2px 4px #00000015;
 }
 
 .chat-sidebar {
@@ -105,8 +104,15 @@ body {
   background: #f8f9fa;
 }
 
-.chat-sidebar h2 {
+.channels-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin: 8px 8px 24px;
+}
+
+.channels-heading h2 {
+  margin: 0;
   font-size: 20px;
 }
 
@@ -116,21 +122,47 @@ body {
   list-style: none;
 }
 
-.chat-sidebar button {
+.chat-sidebar li button {
   width: 100%;
   padding: 10px 16px;
   border: 0;
   background: transparent;
   color: inherit;
-  font: inherit;
   font-weight: 600;
   text-align: left;
   overflow-wrap: anywhere;
   cursor: pointer;
 }
 
-.chat-sidebar button[aria-pressed="true"] {
+.chat-sidebar li button[aria-pressed="true"] {
   background: #f1f3f5;
+}
+
+.add-channel-button,
+.send-arrow {
+  width: 20px;
+  height: 20px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+}
+
+.add-channel-button,
+.message-input button {
+  background: transparent;
+  color: #1971c2;
+  cursor: pointer;
+}
+
+.add-channel-button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.channel-modal-title {
+  font-size: 20px;
 }
 
 .chat-content {
@@ -142,7 +174,6 @@ body {
 .chat-heading {
   padding: 20px;
   background: #f8f9fa;
-  box-shadow: 0 2px 4px #00000015;
 }
 
 .chat-heading h1 {
@@ -173,9 +204,6 @@ body {
   gap: 8px;
   min-height: 56px;
   padding: 8px 12px;
-  border: 1px solid #dee2e6;
-  border-radius: 10px;
-  box-shadow: 0 2px 4px #00000015;
 }
 
 .message-input:focus-within {
@@ -187,8 +215,6 @@ body {
   min-width: 0;
   border: 0;
   outline: none;
-  background: transparent;
-  font: inherit;
 }
 
 .message-input input::placeholder {
@@ -200,20 +226,34 @@ body {
   padding: 6px;
   border: 0;
   border-radius: 8px;
-  background: transparent;
-  color: #1971c2;
-  cursor: pointer;
 }
 
-.message-input button span {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border: 2px solid currentColor;
-  border-radius: 3px;
-  font-size: 20px;
-  line-height: 1;
+.send-arrow {
+  position: relative;
+}
+
+.send-arrow::before,
+.send-arrow::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+}
+
+.send-arrow::before {
+  left: 3px;
+  width: 10px;
+  height: 2px;
+  background: currentColor;
+  transform: translateY(-50%);
+}
+
+.send-arrow::after {
+  right: 3px;
+  width: 6px;
+  height: 6px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
 }
 
 .message-input button:hover:not(:disabled),

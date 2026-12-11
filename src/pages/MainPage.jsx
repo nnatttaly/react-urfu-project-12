@@ -2,11 +2,13 @@ import { useEffect } from "react";
 import { Navigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getMessages, postMessage } from "../api/messages.js";
-import { getChannels } from "../api/channels.js";
+import { getChannels, createChannel } from "../api/channels.js";
 import { useAuthStore } from "../store/authStore.js";
 import { useChatStore } from "../store/chatStore.js";
 import ChannelsSidebar from "../components/ChannelsSidebar.jsx";
 import ChatContent from "../components/ChatContent.jsx";
+import AddChannelModal from "../components/AddChannelModal.jsx";
+import useChatEvents from "../hooks/useChatEvents.js";
 import routes from "../routes.js";
 
 export default function MainPage({ socket }) {
@@ -17,6 +19,10 @@ export default function MainPage({ socket }) {
   const setCurrentChannelId = useChatStore(
     (state) => state.setCurrentChannelId,
   );
+  const openedModalId = useChatStore((state) => state.openedModalId);
+  const setOpenedModalId = useChatStore((state) => state.setOpenedModalId);
+
+  useChatEvents(socket, token);
 
   const {
     data: messages = [],
@@ -46,29 +52,30 @@ export default function MainPage({ socket }) {
     (message) => message.channelId === currentChannel?.id,
   );
 
+  async function handleCreateChannel(name) {
+    const newChannel = await createChannel({ token, name });
+    queryClient.setQueryData(["channels", token], (cachedChannels = []) =>
+      cachedChannels.some((channel) => channel.id === newChannel.id)
+        ? cachedChannels
+        : [...cachedChannels, newChannel],
+    );
+    setCurrentChannelId(newChannel.id);
+    handleCloseModal();
+  }
+
+  function handleOpenModal() {
+    setOpenedModalId("addChannel");
+  }
+
+  function handleCloseModal() {
+    setOpenedModalId(null);
+  }
+
   useEffect(() => {
     if (currentChannel && currentChannel.id !== currentChannelId) {
       setCurrentChannelId(currentChannel.id);
     }
   }, [currentChannel, currentChannelId, setCurrentChannelId]);
-
-  useEffect(() => {
-    if (!token) return;
-
-    const refreshMessages = () => {
-      queryClient.invalidateQueries({
-        queryKey: ["messages", token],
-      });
-    };
-
-    socket.on("newMessage", refreshMessages);
-    socket.on("connect", refreshMessages);
-
-    return () => {
-      socket.off("newMessage", refreshMessages);
-      socket.off("connect", refreshMessages);
-    };
-  }, [socket, token, queryClient]);
 
   if (!token) {
     return <Navigate to={routes.login} replace />;
@@ -84,10 +91,18 @@ export default function MainPage({ socket }) {
 
   return (
     <div className="chat">
+      {openedModalId === "addChannel" && (
+        <AddChannelModal
+          channels={channels}
+          onCreateChannel={handleCreateChannel}
+          onClose={handleCloseModal}
+        />
+      )}
       <ChannelsSidebar
         channels={channels}
         currentChannelId={currentChannel?.id}
         onSelectChannel={setCurrentChannelId}
+        onAddChannel={handleOpenModal}
       />
       <ChatContent
         channel={currentChannel}

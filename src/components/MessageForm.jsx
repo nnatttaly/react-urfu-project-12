@@ -43,7 +43,7 @@ export default function MessageForm({ onSendMessage, disabled }) {
           aria-label="Отправить сообщение"
           disabled={disabled || isSubmitting || !messageText.trim()}
         >
-          <span aria-hidden="true">→</span>
+          <span className="send-arrow" aria-hidden="true" />
         </button>
       </div>
       {error && (

@@ -1,7 +1,22 @@
-export default function ChannelsSidebar({ channels, currentChannelId, onSelectChannel }) {
+export default function ChannelsSidebar({
+  channels,
+  currentChannelId,
+  onSelectChannel,
+  onAddChannel,
+}) {
   return (
     <aside className="chat-sidebar" aria-label="Каналы">
-      <h2>Каналы</h2>
+      <div className="channels-heading">
+        <h2>Каналы</h2>
+        <button
+          type="button"
+          className="add-channel-button"
+          aria-label="Добавить канал"
+          onClick={onAddChannel}
+        >
+          +
+        </button>
+      </div>
       <ul>
         {channels.map((channel) => (
           <li key={channel.id}>
