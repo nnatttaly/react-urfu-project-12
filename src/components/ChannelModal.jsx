@@ -1,16 +1,6 @@
 import { useForm, hasLength } from "@mantine/form";
 import { Modal, Button, Group, Text, TextInput } from "@mantine/core";
-
-const modalTitles = {
-  create: "Добавить канал",
-  rename: "Переименовать канал",
-  delete: "Удалить канал",
-};
-
-const validateChannelNameLength = hasLength(
-  { min: 3, max: 20 },
-  "От 3 до 20 символов",
-);
+import { useTranslation } from "react-i18next";
 
 export default function ChannelModal({
   type,
@@ -19,7 +9,12 @@ export default function ChannelModal({
   onSubmit,
   onClose,
 }) {
+  const { t } = useTranslation();
   const isDelete = type === "delete";
+  const validateChannelNameLength = hasLength(
+    { min: 3, max: 20 },
+    t("validation.length", { min: 3, max: 20 }),
+  );
 
   function validateChannelName(value) {
     const name = value.trim();
@@ -27,7 +22,7 @@ export default function ChannelModal({
     if (lengthError) return lengthError;
 
     return channels.some((item) => item.id !== channel?.id && item.name === name)
-      ? "Канал с таким именем уже существует"
+      ? t("channels.errors.duplicate")
       : null;
   }
 
@@ -51,7 +46,7 @@ export default function ChannelModal({
     } catch {
       form.setFieldError(
         "submit",
-        "Не удалось выполнить действие. Попробуйте ещё раз.",
+        t("channels.errors.actionFailed"),
       );
     }
   }
@@ -62,20 +57,20 @@ export default function ChannelModal({
     <Modal
       opened
       centered
-      title={modalTitles[type]}
+      title={t(`channels.modalTitles.${type}`)}
       size="35rem"
       padding="lg"
       radius="md"
-      closeButtonProps={{ "aria-label": "Закрыть", disabled: form.submitting }}
+      closeButtonProps={{ "aria-label": t("common.close"), disabled: form.submitting }}
       classNames={{ title: "channel-modal-title" }}
       onClose={handleClose}
     >
       <form onSubmit={form.onSubmit(handleSubmit)}>
         {isDelete ? (
-          <Text size="lg">Уверены?</Text>
+          <Text size="lg">{t("channels.deleteConfirmation")}</Text>
         ) : (
           <TextInput
-            label="Имя канала"
+            label={t("channels.nameLabel")}
             size="md"
             autoComplete="off"
             disabled={form.submitting}
@@ -98,7 +93,7 @@ export default function ChannelModal({
             disabled={form.submitting}
             data-autofocus={isDelete || undefined}
           >
-            Отменить
+            {t("common.cancel")}
           </Button>
           <Button
             type="submit"
@@ -106,7 +101,7 @@ export default function ChannelModal({
             color={isDelete ? "red" : "blue"}
             loading={form.submitting}
           >
-            {isDelete ? "Удалить" : "Отправить"}
+            {t(isDelete ? "common.delete" : "common.send")}
           </Button>
         </Group>
       </form>

@@ -1,11 +1,13 @@
 import { Button } from "@mantine/core";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, Outlet, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuthStore } from "../store/authStore.js";
 import { useChatStore } from "../store/chatStore.js";
 import routes from "../routes.js";
 
 export default function Layout() {
+  const { t } = useTranslation();
   const token = useAuthStore((state) => state.token);
   const clearAuthData = useAuthStore((state) => state.clearAuthData);
   const resetChat = useChatStore((state) => state.resetChat);
@@ -23,9 +25,9 @@ export default function Layout() {
   return (
     <div className="app">
       <header className="header">
-        <Link to={routes.home}>Hexlet Chat</Link>
+        <Link to={routes.home}>{t("app.name")}</Link>
         {token && (
-          <Button variant="outline" onClick={handleLogout}>Выйти</Button>
+          <Button variant="outline" onClick={handleLogout}>{t("app.logout")}</Button>
         )}
       </header>
       <main className="main">

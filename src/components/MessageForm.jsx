@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 export default function MessageForm({ onSendMessage, disabled }) {
+  const { t } = useTranslation();
   const [messageText, setMessageText] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -17,7 +19,7 @@ export default function MessageForm({ onSendMessage, disabled }) {
       await onSendMessage(text);
       setMessageText("");
     } catch {
-      setError("Не удалось отправить сообщение. Попробуйте ещё раз.");
+      setError(t("chat.errors.send"));
     } finally {
       setIsSubmitting(false);
     }
@@ -31,8 +33,8 @@ export default function MessageForm({ onSendMessage, disabled }) {
     >
       <div className="message-input">
         <input
-          aria-label="Новое сообщение"
-          placeholder="Введите сообщение…"
+          aria-label={t("chat.newMessage")}
+          placeholder={t("chat.messagePlaceholder")}
           value={messageText}
           onChange={(event) => setMessageText(event.target.value)}
           readOnly={isSubmitting}
@@ -40,7 +42,7 @@ export default function MessageForm({ onSendMessage, disabled }) {
         />
         <button
           type="submit"
-          aria-label="Отправить сообщение"
+          aria-label={t("chat.sendMessage")}
           disabled={disabled || isSubmitting || !messageText.trim()}
         >
           <span className="send-arrow" aria-hidden="true" />

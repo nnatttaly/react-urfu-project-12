@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Navigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { getMessages, postMessage } from "../api/messages.js";
 import { getChannels } from "../api/channels.js";
 import { useAuthStore } from "../store/authStore.js";
@@ -13,6 +14,7 @@ import useChannelActions from "../hooks/useChannelActions.js";
 import routes from "../routes.js";
 
 export default function MainPage({ socket }) {
+  const { t } = useTranslation();
   const token = useAuthStore((state) => state.token);
   const username = useAuthStore((state) => state.username);
   const currentChannelId = useChatStore((state) => state.currentChannelId);
@@ -91,11 +93,11 @@ export default function MainPage({ socket }) {
   }
 
   if (channelsError || messagesError) {
-    return <p role="alert">Не удалось загрузить чат</p>;
+    return <p role="alert">{t("chat.errors.load")}</p>;
   }
 
   if (isChannelsPending || isMessagesPending) {
-    return <p role="status">Загрузка чата…</p>;
+    return <p role="status">{t("chat.loading")}</p>;
   }
 
   return (

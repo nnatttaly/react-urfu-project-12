@@ -1,4 +1,5 @@
 import ChannelDropdownMenu from "./ChannelDropdownMenu.jsx";
+import { useTranslation } from "react-i18next";
 
 export default function ChannelsSidebar({
   channels,
@@ -8,14 +9,15 @@ export default function ChannelsSidebar({
   onRenameChannel,
   onDeleteChannel,
 }) {
+  const { t } = useTranslation();
   return (
-    <aside className="chat-sidebar" aria-label="Каналы">
+    <aside className="chat-sidebar" aria-label={t("channels.title")}>
       <div className="channels-heading">
-        <h2>Каналы</h2>
+        <h2>{t("channels.title")}</h2>
         <button
           type="button"
           className="add-channel-button"
-          aria-label="Добавить канал"
+          aria-label={t("channels.add")}
           onClick={onAddChannel}
         >
           +
@@ -34,7 +36,7 @@ export default function ChannelsSidebar({
               aria-pressed={channel.id === currentChannelId}
               onClick={() => onSelectChannel(channel.id)}
             >
-              # {channel.name}
+              {t("channels.name", { name: channel.name })}
             </button>
             {channel.removable && (
               <ChannelDropdownMenu

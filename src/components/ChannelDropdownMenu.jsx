@@ -1,17 +1,19 @@
 import { Menu } from "@mantine/core";
+import { useTranslation } from "react-i18next";
 
 export default function ChannelDropdownMenu({
   channelName,
   onRenameChannel,
   onDeleteChannel,
 }) {
+  const { t } = useTranslation();
   return (
     <Menu position="bottom-end">
       <Menu.Target>
         <button
           type="button"
           className="channel-menu-toggle"
-          aria-label={`Действия канала ${channelName}`}
+          aria-label={t("channels.actions", { name: channelName })}
         >
           <span className="channel-chevron" aria-hidden="true" />
         </button>
@@ -19,10 +21,10 @@ export default function ChannelDropdownMenu({
 
       <Menu.Dropdown>
         <Menu.Item className="channel-menu-item" onClick={onDeleteChannel}>
-          Удалить
+          {t("common.delete")}
         </Menu.Item>
         <Menu.Item className="channel-menu-item" onClick={onRenameChannel}>
-          Переименовать
+          {t("channels.rename")}
         </Menu.Item>
       </Menu.Dropdown>
     </Menu>

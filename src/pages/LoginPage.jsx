@@ -1,12 +1,14 @@
 import { useForm } from "@mantine/form";
 import { Button, PasswordInput, Stack, TextInput } from "@mantine/core";
 import { Link, useNavigate } from "react-router-dom";
+import { Trans, useTranslation } from "react-i18next";
 import { login } from "../api/auth.js";
 import { useAuthStore } from "../store/authStore.js";
 import routes from "../routes.js";
 import avatar from "../assets/avatar.jpg";
 
 export default function LoginPage() {
+  const { t } = useTranslation();
   const form = useForm({
     mode: "uncontrolled",
     initialValues: {
@@ -14,8 +16,10 @@ export default function LoginPage() {
       password: "",
     },
     validate: {
-      username: (value) => (value.length === 0 ? "Введите ник" : null),
-      password: (value) => (value.length === 0 ? "Введите пароль" : null),
+      username: (value) =>
+        value.length === 0 ? t("validation.usernameRequired") : null,
+      password: (value) =>
+        value.length === 0 ? t("validation.passwordRequired") : null,
     },
   });
 
@@ -33,8 +37,8 @@ export default function LoginPage() {
       form.setFieldError(
         "password",
         error.status === 401
-          ? "Неверные имя пользователя или пароль"
-          : "Не удалось войти. Проверьте соединение и попробуйте ещё раз",
+          ? t("login.errors.invalidCredentials")
+          : t("login.errors.network"),
       );
     }
   }
@@ -45,9 +49,9 @@ export default function LoginPage() {
         <img className="auth-avatar" src={avatar} alt="" />
         <form onSubmit={form.onSubmit(handleLogin)}>
           <Stack gap="lg">
-            <h1 id="login-title">Войти</h1>
+            <h1 id="login-title">{t("login.title")}</h1>
             <TextInput
-              label="Ваш ник"
+              label={t("login.username")}
               size="md"
               autoComplete="username"
               disabled={form.submitting}
@@ -57,7 +61,10 @@ export default function LoginPage() {
             />
 
             <PasswordInput
-              label="Пароль"
+              label={t("auth.password")}
+              visibilityToggleButtonProps={{
+                "aria-label": t("auth.togglePasswordVisibility"),
+              }}
               size="md"
               autoComplete="current-password"
               disabled={form.submitting}
@@ -72,13 +79,16 @@ export default function LoginPage() {
               fullWidth
               loading={form.submitting}
             >
-              Войти
+              {t("login.submit")}
             </Button>
           </Stack>
         </form>
       </div>
       <footer className="auth-footer">
-        Нет аккаунта? <Link to={routes.signup}>Регистрация</Link>
+        <Trans
+          i18nKey="login.signupPrompt"
+          components={{ signupLink: <Link to={routes.signup} /> }}
+        />
       </footer>
     </section>
   );
