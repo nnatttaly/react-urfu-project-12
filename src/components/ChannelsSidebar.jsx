@@ -1,3 +1,5 @@
+import ChannelDropdownMenu from "./ChannelDropdownMenu.jsx";
+
 export default function ChannelsSidebar({
   channels,
   currentChannelId,
@@ -19,14 +21,20 @@ export default function ChannelsSidebar({
       </div>
       <ul>
         {channels.map((channel) => (
-          <li key={channel.id}>
+          <li
+            key={channel.id}
+            className="channel-row"
+            data-selected={channel.id === currentChannelId}
+          >
             <button
               type="button"
+              className="channel-select"
               aria-pressed={channel.id === currentChannelId}
               onClick={() => onSelectChannel(channel.id)}
             >
               # {channel.name}
             </button>
+            {channel.removable && <ChannelDropdownMenu channelName={channel.name} />}
           </li>
         ))}
       </ul>
