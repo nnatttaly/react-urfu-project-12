@@ -5,3 +5,9 @@ export function login({ username, password }) {
     body: { username, password },
   });
 }
+
+export function signup({ username, password }) {
+  return request("POST", "/signup", {
+    body: { username, password },
+  });
+}

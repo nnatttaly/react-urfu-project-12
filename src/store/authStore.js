@@ -7,6 +7,7 @@ export const useAuthStore = create(
       token: null,
       username: null,
       setAuthData: (token, username) => set({ token, username }),
+      clearAuthData: () => set({ token: null, username: null }),
     }),
     {
       name: "auth-storage",

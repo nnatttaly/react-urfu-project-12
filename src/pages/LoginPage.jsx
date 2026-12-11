@@ -1,6 +1,6 @@
 import { useForm } from "@mantine/form";
 import { Button, PasswordInput, Stack, TextInput } from "@mantine/core";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { login } from "../api/auth.js";
 import { useAuthStore } from "../store/authStore.js";
 import routes from "../routes.js";
@@ -23,6 +23,8 @@ export default function LoginPage() {
   const navigate = useNavigate();
 
   async function handleLogin({ username, password }) {
+    if (form.submitting) return;
+
     try {
       const { token } = await login({ username, password });
       setAuthData(token, username);
@@ -38,9 +40,9 @@ export default function LoginPage() {
   }
 
   return (
-    <section className="login-card" aria-labelledby="login-title">
-      <div className="login-content">
-        <img className="login-avatar" src={avatar} alt="" />
+    <section className="auth-card" aria-labelledby="login-title">
+      <div className="auth-content">
+        <img className="auth-avatar" src={avatar} alt="" />
         <form onSubmit={form.onSubmit(handleLogin)}>
           <Stack gap="lg">
             <h1 id="login-title">Войти</h1>
@@ -75,8 +77,8 @@ export default function LoginPage() {
           </Stack>
         </form>
       </div>
-      <footer className="login-footer">
-        Нет аккаунта? <span>Регистрация</span>
+      <footer className="auth-footer">
+        Нет аккаунта? <Link to={routes.signup}>Регистрация</Link>
       </footer>
     </section>
   );

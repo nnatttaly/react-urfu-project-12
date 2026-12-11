@@ -6,4 +6,9 @@ export const useChatStore = create((set) => ({
   modalChannelId: null,
   setCurrentChannelId: (currentChannelId) => set({ currentChannelId }),
   setModal: (modalType, modalChannelId = null) => set({ modalType, modalChannelId }),
+  resetChat: () => set({
+    currentChannelId: null,
+    modalType: null,
+    modalChannelId: null,
+  }),
 }));
