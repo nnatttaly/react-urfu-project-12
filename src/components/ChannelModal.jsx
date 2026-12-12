@@ -1,7 +1,7 @@
 import { useForm, hasLength } from "@mantine/form";
 import { Modal, Button, Group, Text, TextInput } from "@mantine/core";
 import { useTranslation } from "react-i18next";
-import { showErrorNotification } from "../notifications.js";
+import useAppNotifications from "../hooks/useAppNotifications.js";
 import cleanText from "../profanity.js";
 
 export default function ChannelModal({
@@ -12,6 +12,7 @@ export default function ChannelModal({
   onClose,
 }) {
   const { t } = useTranslation();
+  const { showErrorNotification } = useAppNotifications();
   const isDelete = type === "delete";
   const validateChannelNameLength = hasLength(
     { min: 3, max: 20 },
@@ -48,7 +49,7 @@ export default function ChannelModal({
     try {
       await onSubmit(isDelete ? undefined : channelName.trim());
     } catch (error) {
-      showErrorNotification(t, error, "channels.errors.actionFailed");
+      showErrorNotification(error, "channels.errors.actionFailed");
       form.setFieldError(
         "submit",
         t("channels.errors.actionFailed"),

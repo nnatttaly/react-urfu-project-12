@@ -1,33 +1,31 @@
 import { useEffect } from "react";
-import { useTranslation } from "react-i18next";
-import { notifications } from "@mantine/notifications";
-import { showErrorNotification } from "../notifications.js";
+import useAppNotifications from "./useAppNotifications.js";
 
 export default function useNetworkNotifications(socket) {
-  const { t } = useTranslation();
+  const { showErrorNotification, hideNetworkError } = useAppNotifications();
 
   useEffect(() => {
-    const showNetworkError = () => showErrorNotification(t);
-    const hideNetworkError = () => {
+    const showNetworkError = () => showErrorNotification();
+    const handleConnected = () => {
       if (navigator.onLine && socket.connected) {
-        notifications.hide("notifications.networkError");
+        hideNetworkError();
       }
     };
 
     if (!navigator.onLine) showNetworkError();
 
     window.addEventListener("offline", showNetworkError);
-    window.addEventListener("online", hideNetworkError);
+    window.addEventListener("online", handleConnected);
     socket.on("disconnect", showNetworkError);
     socket.on("connect_error", showNetworkError);
-    socket.on("connect", hideNetworkError);
+    socket.on("connect", handleConnected);
 
     return () => {
       window.removeEventListener("offline", showNetworkError);
-      window.removeEventListener("online", hideNetworkError);
+      window.removeEventListener("online", handleConnected);
       socket.off("disconnect", showNetworkError);
       socket.off("connect_error", showNetworkError);
-      socket.off("connect", hideNetworkError);
+      socket.off("connect", handleConnected);
     };
-  }, [socket, t]);
+  }, [socket, showErrorNotification, hideNetworkError]);
 }

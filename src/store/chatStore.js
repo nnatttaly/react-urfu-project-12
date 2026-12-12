@@ -1,6 +1,8 @@
-import { create } from "zustand";
+import { useStore } from "zustand";
+import { createStore } from "zustand/vanilla";
+import { useAppContext } from "../context/AppContext.js";
 
-export const useChatStore = create((set) => ({
+export const createChatStore = () => createStore((set) => ({
   currentChannelId: null,
   modalType: null,
   modalChannelId: null,
@@ -12,3 +14,8 @@ export const useChatStore = create((set) => ({
     modalChannelId: null,
   }),
 }));
+
+export function useChatStore(selector) {
+  const { chatStore } = useAppContext();
+  return useStore(chatStore, selector);
+}

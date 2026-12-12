@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { showErrorNotification } from "../notifications.js";
+import useAppNotifications from "../hooks/useAppNotifications.js";
 
 export default function MessageForm({ onSendMessage, disabled }) {
   const { t } = useTranslation();
+  const { showErrorNotification } = useAppNotifications();
   const [messageText, setMessageText] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -20,7 +21,7 @@ export default function MessageForm({ onSendMessage, disabled }) {
       await onSendMessage(text);
       setMessageText("");
     } catch (error) {
-      showErrorNotification(t, error, "chat.errors.send");
+      showErrorNotification(error, "chat.errors.send");
       setError(t("chat.errors.send"));
     } finally {
       setIsSubmitting(false);

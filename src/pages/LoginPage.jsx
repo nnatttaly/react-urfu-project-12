@@ -6,10 +6,11 @@ import { login } from "../api/auth.js";
 import { useAuthStore } from "../store/authStore.js";
 import routes from "../routes.js";
 import avatar from "../assets/avatar.jpg";
-import { showErrorNotification } from "../notifications.js";
+import useAppNotifications from "../hooks/useAppNotifications.js";
 
 export default function LoginPage() {
   const { t } = useTranslation();
+  const { showErrorNotification } = useAppNotifications();
   const form = useForm({
     mode: "uncontrolled",
     initialValues: {
@@ -36,7 +37,7 @@ export default function LoginPage() {
       navigate(routes.home, { replace: true });
     } catch (error) {
       if (error.status !== 401) {
-        showErrorNotification(t, error, "login.errors.network");
+        showErrorNotification(error, "login.errors.network");
       }
       form.setFieldError(
         "password",

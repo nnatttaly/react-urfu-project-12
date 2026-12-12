@@ -55,7 +55,7 @@ export default {
       messagesCount_other: "{{count}} сообщения",
       newMessage: "Новое сообщение",
       messagePlaceholder: "Введите сообщение…",
-      sendMessage: "Отправить сообщение",
+      sendMessage: "Отправить",
       errors: {
         load: "Не удалось загрузить чат",
         send: "Не удалось отправить сообщение. Попробуйте ещё раз.",
@@ -66,7 +66,7 @@ export default {
       name: "# {{name}}",
       nameLabel: "Имя канала",
       add: "Добавить канал",
-      actions: "Действия канала {{name}}",
+      actions: "Управление каналом",
       rename: "Переименовать",
       deleteConfirmation: "Уверены?",
       modalTitles: {
@@ -87,8 +87,8 @@ export default {
       channelCreated: "Канал создан",
       channelRenamed: "Канал переименован",
       channelDeleted: "Канал удалён",
-      loadError: "Не удалось загрузить данные. Попробуйте ещё раз.",
-      networkError: "Ошибка соединения. Проверьте подключение к сети.",
+      loadError: "Ошибка соединения",
+      networkError: "Ошибка соединения",
     },
   },
 };

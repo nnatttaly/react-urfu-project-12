@@ -18,7 +18,7 @@ export default function ChannelsSidebar({
         <button
           type="button"
           className="add-channel-button"
-          aria-label={t("channels.add")}
+          title={t("channels.add")}
           onClick={onAddChannel}
         >
           +
@@ -41,7 +41,6 @@ export default function ChannelsSidebar({
             </button>
             {channel.removable && (
               <ChannelDropdownMenu
-                channelName={cleanText(channel.name)}
                 onRenameChannel={() => onRenameChannel(channel.id)}
                 onDeleteChannel={() => onDeleteChannel(channel.id)}
               />

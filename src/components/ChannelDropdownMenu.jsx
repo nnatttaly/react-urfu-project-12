@@ -2,7 +2,6 @@ import { Menu } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 
 export default function ChannelDropdownMenu({
-  channelName,
   onRenameChannel,
   onDeleteChannel,
 }) {
@@ -13,7 +12,7 @@ export default function ChannelDropdownMenu({
         <button
           type="button"
           className="channel-menu-toggle"
-          aria-label={t("channels.actions", { name: channelName })}
+          aria-label={t("channels.actions")}
         >
           <span className="channel-chevron" aria-hidden="true" />
         </button>
