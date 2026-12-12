@@ -5,14 +5,17 @@ import { useTranslation } from "react-i18next";
 import { useAuthStore } from "../store/authStore.js";
 import { useChatStore } from "../store/chatStore.js";
 import routes from "../routes.js";
+import useNetworkNotifications from "../hooks/useNetworkNotifications.js";
 
-export default function Layout() {
+export default function Layout({ socket }) {
   const { t } = useTranslation();
   const token = useAuthStore((state) => state.token);
   const clearAuthData = useAuthStore((state) => state.clearAuthData);
   const resetChat = useChatStore((state) => state.resetChat);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+
+  useNetworkNotifications(socket);
 
   async function handleLogout() {
     clearAuthData();

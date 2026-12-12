@@ -6,6 +6,7 @@ import { login } from "../api/auth.js";
 import { useAuthStore } from "../store/authStore.js";
 import routes from "../routes.js";
 import avatar from "../assets/avatar.jpg";
+import { showErrorNotification } from "../notifications.js";
 
 export default function LoginPage() {
   const { t } = useTranslation();
@@ -34,6 +35,9 @@ export default function LoginPage() {
       setAuthData(token, username);
       navigate(routes.home, { replace: true });
     } catch (error) {
+      if (error.status !== 401) {
+        showErrorNotification(t, error, "login.errors.network");
+      }
       form.setFieldError(
         "password",
         error.status === 401

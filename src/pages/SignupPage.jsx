@@ -6,6 +6,7 @@ import { signup } from "../api/auth.js";
 import { useAuthStore } from "../store/authStore.js";
 import routes from "../routes.js";
 import avatar from "../assets/avatar_1.jpg";
+import { showErrorNotification } from "../notifications.js";
 
 export default function SignupPage() {
   const { t } = useTranslation();
@@ -41,6 +42,7 @@ export default function SignupPage() {
       if (error.status === 409) {
         form.setFieldError("username", t("signup.errors.userExists"));
       } else {
+        showErrorNotification(t, error, "signup.errors.network");
         form.setFieldError(
           "submit",
           t("signup.errors.network"),

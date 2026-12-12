@@ -80,5 +80,12 @@ export default {
       title: "Страница не найдена",
       description: "Но вы можете перейти <homeLink>на главную страницу</homeLink>",
     },
+    notifications: {
+      channelCreated: "Канал создан",
+      channelRenamed: "Канал переименован",
+      channelDeleted: "Канал удалён",
+      loadError: "Не удалось загрузить данные. Попробуйте ещё раз.",
+      networkError: "Ошибка соединения. Проверьте подключение к сети.",
+    },
   },
 };

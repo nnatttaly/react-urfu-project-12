@@ -31,7 +31,7 @@ export default function MainPage({ socket }) {
   const {
     data: messages = [],
     isPending: isMessagesPending,
-    error: messagesError,
+    isLoadingError: isMessagesLoadingError,
   } = useQuery({
     queryKey: ["messages", token],
     queryFn: () => getMessages({ token }),
@@ -41,7 +41,7 @@ export default function MainPage({ socket }) {
   const {
     data: channels = [],
     isPending: isChannelsPending,
-    error: channelsError,
+    isLoadingError: isChannelsLoadingError,
   } = useQuery({
     queryKey: ["channels", token],
     queryFn: () => getChannels({ token }),
@@ -92,7 +92,7 @@ export default function MainPage({ socket }) {
     return <Navigate to={routes.login} replace />;
   }
 
-  if (channelsError || messagesError) {
+  if (isChannelsLoadingError || isMessagesLoadingError) {
     return <p role="alert">{t("chat.errors.load")}</p>;
   }
 

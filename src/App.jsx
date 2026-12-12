@@ -1,4 +1,5 @@
 import "@mantine/core/styles.css";
+import "@mantine/notifications/styles.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import MainPage from "./pages/MainPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
@@ -12,7 +13,7 @@ function App({ socket }) {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<Layout />}>
+        <Route element={<Layout socket={socket} />}>
           <Route path={routes.home} element={<MainPage socket={socket} />} />
           <Route path={routes.login} element={<LoginPage />} />
           <Route path={routes.signup} element={<SignupPage />} />

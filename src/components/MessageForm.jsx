@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { showErrorNotification } from "../notifications.js";
 
 export default function MessageForm({ onSendMessage, disabled }) {
   const { t } = useTranslation();
@@ -18,7 +19,8 @@ export default function MessageForm({ onSendMessage, disabled }) {
     try {
       await onSendMessage(text);
       setMessageText("");
-    } catch {
+    } catch (error) {
+      showErrorNotification(t, error, "chat.errors.send");
       setError(t("chat.errors.send"));
     } finally {
       setIsSubmitting(false);

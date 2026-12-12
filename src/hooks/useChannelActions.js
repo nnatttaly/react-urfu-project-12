@@ -1,8 +1,11 @@
 import { useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import * as channelsApi from "../api/channels.js";
 import { useChatStore } from "../store/chatStore.js";
+import { showNotification } from "../notifications.js";
 
 export default function useChannelActions(token) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const setCurrentChannelId = useChatStore((state) => state.setCurrentChannelId);
   const channelsQueryKey = ["channels", token];
@@ -15,6 +18,7 @@ export default function useChannelActions(token) {
         : [...channels, newChannel],
     );
     setCurrentChannelId(newChannel.id);
+    showNotification(t, "notifications.channelCreated", { color: "green" });
   }
 
   async function renameChannel(channelId, name) {
@@ -28,6 +32,7 @@ export default function useChannelActions(token) {
         channel.id === updatedChannel.id ? updatedChannel : channel,
       ),
     );
+    showNotification(t, "notifications.channelRenamed", { color: "green" });
   }
 
   async function deleteChannel(channelId) {
@@ -38,6 +43,7 @@ export default function useChannelActions(token) {
     queryClient.setQueryData(["messages", token], (messages = []) =>
       messages.filter((message) => message.channelId !== channelId),
     );
+    showNotification(t, "notifications.channelDeleted", { color: "green" });
   }
 
   return { createChannel, renameChannel, deleteChannel };
