@@ -147,6 +147,11 @@ body {
   cursor: pointer;
 }
 
+.channel-select::before {
+  content: "# ";
+  white-space: pre;
+}
+
 .channel-row[data-selected="true"] {
   background: #f1f3f5;
 }

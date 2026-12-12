@@ -34,10 +34,11 @@ export default function ChannelsSidebar({
             <button
               type="button"
               className="channel-select"
+              aria-label={t("channels.name", { name: cleanText(channel.name) })}
               aria-pressed={channel.id === currentChannelId}
               onClick={() => onSelectChannel(channel.id)}
             >
-              {t("channels.name", { name: cleanText(channel.name) })}
+              {cleanText(channel.name)}
             </button>
             {channel.removable && (
               <ChannelDropdownMenu
