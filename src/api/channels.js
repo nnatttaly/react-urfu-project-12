@@ -1,4 +1,5 @@
 import request from "./request.js";
+import cleanText from "../profanity.js";
 
 export function getChannels({ token }) {
   return request("GET", "/channels", { token });
@@ -7,14 +8,14 @@ export function getChannels({ token }) {
 export function createChannel({ token, name }) {
   return request("POST", "/channels", {
     token,
-    body: { name },
+    body: { name: cleanText(name) },
   });
 }
 
 export function renameChannel({ token, channelId, name }) {
   return request("PATCH", `/channels/${channelId}`, {
     token,
-    body: { name },
+    body: { name: cleanText(name) },
   });
 }
 

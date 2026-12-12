@@ -2,6 +2,7 @@ import { useForm, hasLength } from "@mantine/form";
 import { Modal, Button, Group, Text, TextInput } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { showErrorNotification } from "../notifications.js";
+import cleanText from "../profanity.js";
 
 export default function ChannelModal({
   type,
@@ -18,11 +19,13 @@ export default function ChannelModal({
   );
 
   function validateChannelName(value) {
-    const name = value.trim();
+    const name = cleanText(value.trim());
     const lengthError = validateChannelNameLength(name);
     if (lengthError) return lengthError;
 
-    return channels.some((item) => item.id !== channel?.id && item.name === name)
+    return channels.some(
+      (item) => item.id !== channel?.id && cleanText(item.name) === name,
+    )
       ? t("channels.errors.duplicate")
       : null;
   }
@@ -30,7 +33,7 @@ export default function ChannelModal({
   const form = useForm({
     mode: "uncontrolled",
     initialValues: {
-      channelName: type === "rename" ? channel?.name ?? "" : "",
+      channelName: type === "rename" ? cleanText(channel?.name ?? "") : "",
     },
     validate: isDelete ? {} : { channelName: validateChannelName },
   });

@@ -1,5 +1,6 @@
 import ChannelDropdownMenu from "./ChannelDropdownMenu.jsx";
 import { useTranslation } from "react-i18next";
+import cleanText from "../profanity.js";
 
 export default function ChannelsSidebar({
   channels,
@@ -36,11 +37,11 @@ export default function ChannelsSidebar({
               aria-pressed={channel.id === currentChannelId}
               onClick={() => onSelectChannel(channel.id)}
             >
-              {t("channels.name", { name: channel.name })}
+              {t("channels.name", { name: cleanText(channel.name) })}
             </button>
             {channel.removable && (
               <ChannelDropdownMenu
-                channelName={channel.name}
+                channelName={cleanText(channel.name)}
                 onRenameChannel={() => onRenameChannel(channel.id)}
                 onDeleteChannel={() => onDeleteChannel(channel.id)}
               />
