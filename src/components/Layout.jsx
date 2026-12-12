@@ -29,6 +29,16 @@ export default function Layout({ socket }) {
     <div className="app">
       <header className="header">
         <Link to={routes.home}>{t("app.name")}</Link>
+        {import.meta.env.VITE_SENTRY_TEST === "true" && (
+          <Button
+            variant="outline"
+            onClick={() => {
+              throw new Error("Ошибочка)");
+            }}
+          >
+            {t("monitoring.testError")}
+          </Button>
+        )}
         {token && (
           <Button variant="outline" onClick={handleLogout}>{t("app.logout")}</Button>
         )}

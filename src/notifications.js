@@ -1,4 +1,5 @@
 import { notifications } from "@mantine/notifications";
+import * as Sentry from "@sentry/react";
 
 export function showNotification(t, key, options = {}) {
   return notifications.show({
@@ -11,6 +12,8 @@ export function showNotification(t, key, options = {}) {
 }
 
 export function showErrorNotification(t, error, key = "notifications.networkError") {
+  if (error?.status >= 500) Sentry.captureException(error);
+
   const messageKey =
     !navigator.onLine || error instanceof TypeError
       ? "notifications.networkError"

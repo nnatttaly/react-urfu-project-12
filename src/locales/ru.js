@@ -4,6 +4,9 @@ export default {
       name: "Hexlet Chat",
       logout: "Выйти",
     },
+    monitoring: {
+      testError: "Проверить отправку ошибки",
+    },
     common: {
       cancel: "Отменить",
       send: "Отправить",
